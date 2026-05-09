@@ -10,7 +10,7 @@ import (
 func Migrate() {
 	config.ConnectDatabase()
 	db := config.DB
-	err := db.AutoMigrate(&entities.User{}, &entities.City{}, &entities.Country{})
+	err := db.AutoMigrate(&entities.User{}, &entities.City{}, &entities.Country{}, &entities.Role{}, &entities.Permission{}, &entities.RoleHasPermission{}, &entities.ModelHasRole{})
 	if err != nil {
 		fmt.Println("Migration failed:", err)
 		return
